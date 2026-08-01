@@ -310,6 +310,8 @@ void FaceSlider::do_btnHappy_clicked()
         btnUnhappy_->hide();
         ui->title->setText(tr("已取消"));
         ui->subtitle->setText(tr("感谢您继续使用本插件"));
+        // update face
+        startFaceAnim(0, 0.5, 0.5, 1);
     } else { // clicked back
         btnHappy_->setText(tr("取消"));
         btnUnhappy_->show();
@@ -320,9 +322,10 @@ void FaceSlider::do_btnHappy_clicked()
         btnUnhappy_->move(width() - btnUnhappy_->width() - 50,
                           height() - btnUnhappy_->height() - 30);
         startButtonAnim(QRect(QPoint(50, height() - btnUnhappy_->height() - 30), btnUnhappy_->size()));
+        // update face
+        const double happiness = calcHappiness(mousePos_);
+        startFaceAnim(0, mousePos_.x() / width(), mousePos_.y() / height(), happiness);
     }
-    // update face
-    startFaceAnim(0, 0.5, 0.5, 1);
 }
 
 void FaceSlider::do_btnUnhappy_clicked()
@@ -339,6 +342,9 @@ void FaceSlider::do_btnUnhappy_clicked()
         const QRect endGeo = btnHappy_->geometry().marginsAdded(QMargins(expandedSize.width() / 2, expandedSize.height() / 2,
                                                     expandedSize.width() / 2, expandedSize.height() / 2));
         startButtonAnim(endGeo);
+        // update face
+        const double happiness = calcHappiness(mousePos_);
+        startFaceAnim(0, mousePos_.x() / width(), mousePos_.y() / height(), happiness);
     } else {
         btn_clicked_ ^= 1;
         if (btn_clicked_) { // click uninstall
@@ -353,6 +359,9 @@ void FaceSlider::do_btnUnhappy_clicked()
             btnUnhappy_->move(width() - btnUnhappy_->width() - 50,
                               height() - btnUnhappy_->height() - 30);
             startButtonAnim(QRect(QPoint(50, height() - btnUnhappy_->height() - 30), btnUnhappy_->size()));
+            // update face
+            const double happiness = calcHappiness(mousePos_);
+            startFaceAnim(0, mousePos_.x() / width(), mousePos_.y() / height(), happiness);
 
             btnUnhappy_->setText(tr("卸载"));
             btnHappy_->show();
@@ -360,9 +369,6 @@ void FaceSlider::do_btnUnhappy_clicked()
             ui->subtitle->setText(tr("希望不要卸载"));
         }
     }
-    // update face
-    const double happiness = calcHappiness(mousePos_);
-    startFaceAnim(0, mousePos_.x() / width(), mousePos_.y() / height(), happiness);
 }
 
 void FaceSlider::setMouseMoveEnabled(QWidget *parent)
